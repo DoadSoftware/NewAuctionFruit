@@ -30,7 +30,7 @@
 			    <div class="col-sm-6 col-md-6">
 			      <select id="selectedBroadcaster" name="selectedBroadcaster" class="browser-default custom-select custom-select-sm" 
 			      		onchange="processUserSelection(this)">
-			          <option value="HANDBALL">ILT20</option>
+			          <option value="HANDBALL">IPL</option>
 			      </select>
 			    </div>
 			  </div>

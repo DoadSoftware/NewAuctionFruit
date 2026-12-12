@@ -186,7 +186,7 @@ function addItemsToList(whatToProcess, dataToProcess)
 			let divElement = $('<div>').attr('id', 'custom-div').css({ 'display': 'grid', 'grid-template-columns': '1fr 1fr',});
 
 			let currentAmount = Number(currentPlayer.soldForPoints) || 0;
-			let currentDisplay = formatToUSD(currentAmount);
+			let currentDisplay = ConvertToCrore(currentAmount);
 			let playerInfo = $('<h2>').html(
 			    `<span style="font-size: 60px; font-weight: 900; color: rgb(255,153,51);">
 			        ${currentPlayer.playerNumber}
@@ -207,12 +207,12 @@ function addItemsToList(whatToProcess, dataToProcess)
 
 			if (currentAmount <= 0) {
 			    nextBidDisplay = '-';
-			} else if (currentAmount < 50000) {
-			    nextBidDisplay = formatToUSD(currentAmount + 2000);
-			} else if (currentAmount < 100000) {
-			    nextBidDisplay = formatToUSD(currentAmount + 5000);
+			} else if (currentAmount < 10000000) {
+			    nextBidDisplay = ConvertToCrore(currentAmount + 500000);
+			} else if (currentAmount < 20000000) {
+			    nextBidDisplay = ConvertToCrore(currentAmount + 1000000);
 			} else {
-			    nextBidDisplay = formatToUSD(currentAmount + 10000);
+			    nextBidDisplay = ConvertToCrore(currentAmount + 2000000);
 			}
 
 			let nextBid = $('<div>').html(
@@ -367,6 +367,17 @@ function checkEmpty(inputBox,textToShow) {
 	}
 	return true;	
 }	
+
+function ConvertToCrore(num) {
+    if (num === null || num === undefined || isNaN(num)) {
+        return "₹0Cr";
+    }
+
+    let value = Number(num) / 10000000; // 1 Crore = 10,000,000
+    let formatted = value.toFixed(2).replace(/\.?0+$/, "");
+
+    return "₹" + formatted + "Cr";
+}
 
 function ConvertToLakh(num) {
 
