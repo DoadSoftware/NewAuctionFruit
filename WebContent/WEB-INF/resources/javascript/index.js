@@ -369,14 +369,38 @@ function checkEmpty(inputBox,textToShow) {
 }	
 
 function ConvertToCrore(num) {
-    if (num === null || num === undefined || isNaN(num)) {
+    if (num === null || num === undefined || isNaN(num) || !isFinite(num)) {
         return "₹0Cr";
     }
 
-    let value = Number(num) / 10000000; // 1 Crore = 10,000,000
-    let formatted = value.toFixed(2).replace(/\.?0+$/, "");
+    const value = Number(num);
+    const absValue = Math.abs(value);
 
-    return "₹" + formatted + "Cr";
+    const CRORE = 10000000; // 1 Crore = 10,000,000
+    const LAKH = 100000;    // 1 Lakh  = 100,000
+
+    // Crore: always 2 decimals (1.00 Cr, 2.40 Cr)
+    if (absValue >= CRORE) {
+        return "₹" + (value / CRORE).toFixed(2) + " Cr";
+    }
+
+    let divided;
+    let suffix;
+
+    if (absValue >= LAKH) {
+        divided = (value / LAKH).toFixed(2);
+        suffix = " L";
+    } else {
+        divided = value.toFixed(2);
+        suffix = "";
+    }
+
+    // Lakh and below: drop .00 (75 L), otherwise keep 2 decimals (75.50 L)
+    if (divided.endsWith(".00")) {
+        divided = divided.slice(0, -3);
+    }
+
+    return "₹" + divided + suffix;
 }
 
 function ConvertToLakh(num) {
